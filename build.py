@@ -22,6 +22,8 @@ for r in range(2, d.max_row + 1):
         continue
     if str(tipo or '').startswith('MOVILIZ'):
         continue
+    if str(d.cell(row=r, column=13).value or '').upper() == 'LOCAL CERRADO':
+        continue
     g = lambda c: d.cell(row=r, column=c).value
     m = re.match(r'^([A-Z]{1,3}\d{1,3})\s*-', str(b))
     codigo = m.group(1) if m else 'PENDIENTE'

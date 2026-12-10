@@ -20,6 +20,8 @@ for r in range(2, d.max_row + 1):
     tipo = d.cell(row=r, column=5).value
     if not b or not a or str(a).startswith('TOTAL'):
         continue
+    if str(d.cell(row=r, column=13).value or '').upper() == 'LOCAL CERRADO':
+        continue
     if str(tipo or '').startswith('MOVILIZ'):
         continue
     rows.append([d.cell(row=r, column=c).value for c in (1, 2, 3, 4, 5, 6, 9, 10, 11, 12)])
